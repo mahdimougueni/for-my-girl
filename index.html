@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A Little Question For You</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient floating particles (populated by JS) -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Music toggle -->
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle music" title="Music">
+    <svg id="musicIconOn" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>
+  </button>
+  <audio id="bgMusic" loop preload="none">
+    <source src="https://www.image2url.com/r2/default/audio/1786913076888-534b1f52-f54d-4db7-9b7f-ac6885a0e72a.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="app">
+
+    <!-- SCREEN 1: INTRO -->
+    <section class="screen screen--active" id="screen-intro" data-screen="intro">
+      <div class="screen-inner">
+        <p class="eyebrow reveal-line" style="--d:0">for you, NOURA AL HARRAB</p>
+        <h1 class="intro-title">
+          <span class="reveal-line" style="--d:1">9BALE MATKAMLI...WARKI 3LA BUTTON LFOGE KHADMI OGHNIA IT'S FOR YOU<span class="dots">...</span></span>
+        </h1>
+        <p class="intro-sub reveal-line" style="--d:2">ANDIRO WAHDE TEST KHFIFE DRIFE.</p>
+        <button class="btn btn--primary reveal-line" style="--d:3" id="startBtn">
+          <span>3AFTI HNA</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section class="screen" id="screen-quiz" data-screen="quiz">
+      <div class="screen-inner screen-inner--quiz">
+
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-label" id="progressLabel">01 / 05</div>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <h2 class="question-text" id="questionText"></h2>
+          <div class="answers" id="answersWrap"></div>
+        </div>
+
+        <p class="reaction-text" id="reactionText"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: CALCULATING -->
+    <section class="screen" id="screen-calc" data-screen="calc">
+      <div class="screen-inner screen-inner--center">
+        <div class="loader" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="calc-text" id="calcText">Calculating your result...</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: RESULT / EMOTIONAL REVEAL -->
+    <section class="screen" id="screen-result" data-screen="result">
+      <div class="screen-inner screen-inner--center">
+        <p class="result-line" id="resultLine1"></p>
+        <p class="result-line result-line--big" id="resultLine2"></p>
+        <p class="result-line" id="resultLine3"></p>
+        <p class="result-line" id="resultLine4"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: WHATSAPP REVEAL -->
+    <section class="screen" id="screen-final" data-screen="final">
+      <div class="screen-inner screen-inner--center">
+        <p class="final-kicker">WAHDE HAJA KHRA...</p>
+        <h2 class="final-title">ATKONI CHTY BLI SIFATE LIK CHI HAJA... <span class="heart">&#10084;</span></h2>
+        <p class="final-sub">I sent you something I want you to watch.</p>
+
+        <a href="#" target="_blank" rel="noopener" class="btn btn--whatsapp" id="whatsappBtn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.5 7.8 9.3 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.8.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.1-.5-.3z"/><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 14.7 3.6 13.4 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.4-8.4 8.4z"/></svg>
+          <span>Open WhatsApp</span>
+        </a>
+
+        <p class="final-note">Don't watch it too quickly.</p>
+
+        <button class="secret-trigger" id="secretTrigger">Wait... there's something else.</button>
+        <p class="secret-text" id="secretText">Thank you for being part of my story.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
